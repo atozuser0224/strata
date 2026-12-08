@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "2.1.0",
+  "projectId": "proj_broken_links",
+  "name": "Broken Links Fixture",
+  "activeScreenId": "screen_home",
+  "activeVariantId": "default",
+  "variantIds": ["default"],
+  "createdAt": "2026-12-06T00:00:00.000Z",
+  "updatedAt": "2026-12-06T00:00:00.000Z"
+}

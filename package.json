@@ -1,0 +1,41 @@
+{
+  "name": "strata-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atozuser0224/strata.git"
+  },
+  "homepage": "https://github.com/atozuser0224/strata#readme",
+  "bugs": "https://github.com/atozuser0224/strata/issues",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "studio": "node packages/cli/dist/index.js dev --cwd fixtures/minimal-store",
+    "desktop": "node packages/cli/dist/index.js desktop --cwd fixtures/minimal-store",
+    "build": "turbo run build && node scripts/copy-studio-to-cli.mjs",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "test:unit": "turbo run test:unit",
+    "test:fuzz": "pnpm --filter @strata-ui/patch-engine test:fuzz",
+    "test:golden": "pnpm --filter @strata-ui/dtcg-compiler test:golden",
+    "test:integration": "pnpm --filter @strata-ui/mcp-server test:integration",
+    "test:smoke": "node scripts/smoke-cli.mjs",
+    "test:e2e": "playwright test",
+    "verify:all": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:unit && pnpm test:fuzz && pnpm test:golden && pnpm test:integration && pnpm test:smoke && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@changesets/cli": "^2.27.11",
+    "@playwright/test": "^1.50.1",
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}

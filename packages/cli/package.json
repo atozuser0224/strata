@@ -1,0 +1,37 @@
+{
+  "name": "@strata-ui/cli",
+  "version": "0.1.0",
+  "description": "CLI for Project Strata: launch Figma-style multi-page sketch studio, run integrity checks, connect AI agents via MCP, and export tokens.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atozuser0224/strata.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/atozuser0224/strata#readme",
+  "bugs": "https://github.com/atozuser0224/strata/issues",
+  "keywords": ["cli", "mcp", "wireframe", "design-tokens", "strata"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "strata": "./dist/index.js"
+  },
+  "files": ["dist", "public"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "echo \"Covered by smoke-cli\""
+  },
+  "dependencies": {
+    "@strata-ui/dtcg-compiler": "workspace:*",
+    "@strata-ui/ir-schema": "workspace:*",
+    "@strata-ui/mcp-server": "workspace:*",
+    "@strata-ui/patch-engine": "workspace:*",
+    "@strata-ui/sync-daemon": "workspace:*"
+  }
+}

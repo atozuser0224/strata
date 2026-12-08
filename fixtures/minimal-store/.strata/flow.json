@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "2.1.0",
+  "entryScreenId": "screen_home",
+  "graphNodes": {
+    "screen_home": {
+      "screenId": "screen_home",
+      "position": { "x": 0, "y": 0 },
+      "group": "browse",
+      "terminal": false
+    },
+    "screen_cart": {
+      "screenId": "screen_cart",
+      "position": { "x": 320, "y": 0 },
+      "group": "checkout",
+      "terminal": false
+    },
+    "screen_checkout": {
+      "screenId": "screen_checkout",
+      "position": { "x": 640, "y": 0 },
+      "group": "checkout",
+      "terminal": true
+    }
+  },
+  "edges": {
+    "edge_home_to_cart": {
+      "edgeId": "edge_home_to_cart",
+      "fromScreenId": "screen_home",
+      "toScreenId": "screen_cart",
+      "triggerUid": "node_order_btn",
+      "triggerEvent": "onClick",
+      "kind": "primary_flow",
+      "payloadContract": ["selectedProductId"]
+    },
+    "edge_cart_to_checkout": {
+      "edgeId": "edge_cart_to_checkout",
+      "fromScreenId": "screen_cart",
+      "toScreenId": "screen_checkout",
+      "triggerUid": "node_cart_pay_btn",
+      "triggerEvent": "onClick",
+      "kind": "primary_flow",
+      "guard": {
+        "condition": "cart.items.length >= 1",
+        "onFail": {
+          "type": "show_feedback",
+          "targetUid": "node_cart_empty_banner"
+        }
+      },
+      "payloadContract": ["cartId", "selectedItemIds"]
+    }
+  },
+  "globalNavScreenIds": ["screen_home", "screen_cart"]
+}

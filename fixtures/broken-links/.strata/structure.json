@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "2.1.0",
+  "screens": {
+    "screen_home": {
+      "screenId": "screen_home",
+      "name": "HomeScreen",
+      "route": "/",
+      "rootNodeUid": "node_home_page"
+    },
+    "screen_dead_end": {
+      "screenId": "screen_dead_end",
+      "name": "DeadEndScreen",
+      "route": "/dead-end",
+      "rootNodeUid": "node_dead_end_page"
+    },
+    "screen_orphan": {
+      "screenId": "screen_orphan",
+      "name": "OrphanScreen",
+      "route": "/orphan",
+      "rootNodeUid": "node_orphan_page"
+    }
+  },
+  "nodes": {
+    "node_home_page": {
+      "uid": "node_home_page",
+      "semanticName": "HomePageRoot",
+      "role": "layout.page",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.md" },
+      "children": ["node_go_dead_end_btn", "node_dead_btn"],
+      "supportedStates": ["default"]
+    },
+    "node_go_dead_end_btn": {
+      "uid": "node_go_dead_end_btn",
+      "semanticName": "GoDeadEndButton",
+      "role": "action.primary",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default"],
+      "props": { "label": "Go" },
+      "actionBinding": {
+        "type": "navigate",
+        "edgeId": "edge_home_to_dead_end"
+      }
+    },
+    "node_dead_btn": {
+      "uid": "node_dead_btn",
+      "semanticName": "UnboundDeadButton",
+      "role": "action.secondary",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default"],
+      "props": { "label": "Dead Button" },
+      "actionBinding": {
+        "type": "unbound",
+        "reason": "Deliberately unbound for fixture"
+      }
+    },
+    "node_dead_end_page": {
+      "uid": "node_dead_end_page",
+      "semanticName": "DeadEndPageRoot",
+      "role": "layout.page",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.md" },
+      "children": [],
+      "supportedStates": ["default"]
+    },
+    "node_orphan_page": {
+      "uid": "node_orphan_page",
+      "semanticName": "OrphanPageRoot",
+      "role": "layout.page",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.md" },
+      "children": [],
+      "supportedStates": ["default"]
+    }
+  }
+}

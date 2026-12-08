@@ -1,0 +1,16 @@
+node_modules/
+.turbo/
+**/dist/
+packages/cli/public/
+test-results/
+playwright-report/
+.strata/dist/
+*.tsbuildinfo
+*.log
+.registry.json
+**/.daemon.lock
+.DS_Store
+Thumbs.db
+.env
+.env.*
+strata-orca-plugin.zip

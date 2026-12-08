@@ -1,0 +1,44 @@
+{
+  "name": "@strata-ui/patch-engine",
+  "version": "0.1.0",
+  "description": "Non-destructive JSON Patch engine, lock conflict arbiter, integrity guard, and blueprint generator for Strata.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atozuser0224/strata.git",
+    "directory": "packages/patch-engine"
+  },
+  "homepage": "https://github.com/atozuser0224/strata#readme",
+  "bugs": "https://github.com/atozuser0224/strata/issues",
+  "keywords": ["design-system", "json-patch", "mcp", "wireframe", "ui-contract"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run test/engine.test.ts",
+    "test:fuzz": "vitest run test/fuzz.test.ts"
+  },
+  "dependencies": {
+    "@strata-ui/ir-schema": "workspace:*",
+    "fast-json-patch": "^3.1.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "fast-check": "^3.23.2"
+  }
+}

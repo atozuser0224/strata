@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "2.1.0",
+  "locks": {
+    "node_header": {
+      "targetType": "node",
+      "scope": "full",
+      "lockedBy": "user",
+      "lockedAt": "2026-12-06T00:00:00.000Z"
+    },
+    "node_order_btn": {
+      "targetType": "node",
+      "scope": "structure",
+      "lockedBy": "user",
+      "lockedAt": "2026-12-06T00:00:00.000Z"
+    }
+  },
+  "protectedPatches": [
+    {
+      "patchId": "pp_order_btn_label",
+      "layer": "structure",
+      "op": "replace",
+      "path": "/nodes/node_order_btn/props/label",
+      "value": "바로 주문하기",
+      "createdAt": "2026-12-06T00:00:00.000Z"
+    }
+  ],
+  "pendingSuggestions": []
+}

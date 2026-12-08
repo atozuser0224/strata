@@ -1,0 +1,41 @@
+{
+  "name": "@strata-ui/dtcg-compiler",
+  "version": "0.1.0",
+  "description": "Deterministic W3C DTCG token compiler producing DESIGN.md, tokens.css, tailwind.theme.css, and contract.resolved.json.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atozuser0224/strata.git",
+    "directory": "packages/dtcg-compiler"
+  },
+  "homepage": "https://github.com/atozuser0224/strata#readme",
+  "bugs": "https://github.com/atozuser0224/strata/issues",
+  "keywords": ["dtcg", "style-dictionary", "tailwindcss", "design-tokens", "design-md"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run test/golden.test.ts",
+    "test:golden": "vitest run test/golden.test.ts"
+  },
+  "dependencies": {
+    "@strata-ui/ir-schema": "workspace:*",
+    "@strata-ui/patch-engine": "workspace:*",
+    "style-dictionary": "^4.3.0"
+  }
+}

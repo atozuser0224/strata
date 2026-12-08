@@ -1,0 +1,38 @@
+{
+  "name": "@strata-ui/ir-schema",
+  "version": "0.1.0",
+  "description": "Zod schemas and TypeScript contracts for Project Strata (.strata/ v2.1.0 design IR).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atozuser0224/strata.git",
+    "directory": "packages/ir-schema"
+  },
+  "homepage": "https://github.com/atozuser0224/strata#readme",
+  "bugs": "https://github.com/atozuser0224/strata/issues",
+  "keywords": ["design-tokens", "dtcg", "mcp", "ui-schema", "zod"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  }
+}

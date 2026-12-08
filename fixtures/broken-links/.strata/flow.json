@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "2.1.0",
+  "entryScreenId": "screen_home",
+  "graphNodes": {
+    "screen_home": {
+      "screenId": "screen_home",
+      "position": { "x": 0, "y": 0 },
+      "terminal": false
+    },
+    "screen_dead_end": {
+      "screenId": "screen_dead_end",
+      "position": { "x": 320, "y": 0 },
+      "terminal": false
+    },
+    "screen_orphan": {
+      "screenId": "screen_orphan",
+      "position": { "x": 640, "y": 240 },
+      "terminal": true
+    }
+  },
+  "edges": {
+    "edge_home_to_dead_end": {
+      "edgeId": "edge_home_to_dead_end",
+      "fromScreenId": "screen_home",
+      "toScreenId": "screen_dead_end",
+      "triggerUid": "node_go_dead_end_btn",
+      "triggerEvent": "onClick",
+      "kind": "primary_flow",
+      "payloadContract": []
+    }
+  },
+  "globalNavScreenIds": []
+}

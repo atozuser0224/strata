@@ -1,0 +1,110 @@
+{
+  "color": {
+    "bg": {
+      "canvas": { "$type": "color", "$value": "#f8fafc", "$description": "Main canvas background" },
+      "surface": { "$type": "color", "$value": "#ffffff", "$description": "Card and panel surface" },
+      "subtle": { "$type": "color", "$value": "#f1f5f9", "$description": "Subtle surface" }
+    },
+    "text": {
+      "primary": { "$type": "color", "$value": "#0f172a", "$description": "Primary text" },
+      "muted": { "$type": "color", "$value": "#64748b", "$description": "Secondary text" }
+    },
+    "brand": {
+      "primary": { "$type": "color", "$value": "#2563eb", "$description": "Primary brand accent" },
+      "primaryHover": { "$type": "color", "$value": "#1d4ed8", "$description": "Primary brand hover" }
+    },
+    "feedback": {
+      "danger": { "$type": "color", "$value": "#dc2626", "$description": "Error state color" }
+    }
+  },
+  "spacing": {
+    "xs": { "$type": "dimension", "$value": "4px" },
+    "sm": { "$type": "dimension", "$value": "8px" },
+    "md": { "$type": "dimension", "$value": "16px" },
+    "lg": { "$type": "dimension", "$value": "24px" }
+  },
+  "radius": {
+    "md": { "$type": "dimension", "$value": "8px" },
+    "lg": { "$type": "dimension", "$value": "12px" }
+  },
+  "duration": {
+    "fast": { "$type": "duration", "$value": "150ms" },
+    "normal": { "$type": "duration", "$value": "250ms" }
+  },
+  "ease": {
+    "standard": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] }
+  },
+  "typography": {
+    "body": { "$type": "fontFamily", "$value": "Inter, system-ui, sans-serif" },
+    "weightBold": { "$type": "fontWeight", "$value": 600 }
+  },
+  "$extensions": {
+    "dev.strata": {
+      "variantId": "default",
+      "variantName": "Default Clean",
+      "springPresets": {
+        "snappy": { "stiffness": 420, "damping": 32, "mass": 1 },
+        "gentle": { "stiffness": 220, "damping": 26, "mass": 1 }
+      },
+      "roleRecipes": {
+        "layout.page": { "backgroundColor": "{color.bg.canvas}", "color": "{color.text.primary}", "padding": "{spacing.lg}" },
+        "navigation.top": { "backgroundColor": "{color.bg.surface}", "padding": "{spacing.md}", "borderRadius": "{radius.md}" },
+        "content.hero": { "backgroundColor": "{color.bg.surface}", "padding": "{spacing.lg}", "borderRadius": "{radius.lg}" },
+        "layout.grid": { "gap": "{spacing.md}" },
+        "content.card": { "backgroundColor": "{color.bg.surface}", "padding": "{spacing.md}", "borderRadius": "{radius.md}" },
+        "action.primary": {
+          "backgroundColor": "{color.brand.primary}",
+          "color": "#ffffff",
+          "borderRadius": "{radius.md}",
+          "padding": "{spacing.sm}",
+          "states": {
+            "hover": { "backgroundColor": "{color.brand.primaryHover}" },
+            "disabled": { "opacity": "0.5" }
+          }
+        },
+        "action.secondary": {
+          "backgroundColor": "{color.bg.subtle}",
+          "color": "{color.text.primary}",
+          "borderRadius": "{radius.md}",
+          "padding": "{spacing.sm}"
+        },
+        "action.ghost": {
+          "backgroundColor": "transparent",
+          "color": "{color.text.muted}",
+          "padding": "{spacing.sm}"
+        },
+        "input.submit": {
+          "backgroundColor": "{color.brand.primary}",
+          "color": "#ffffff",
+          "borderRadius": "{radius.md}",
+          "padding": "{spacing.sm}"
+        },
+        "input.text": {
+          "backgroundColor": "{color.bg.surface}",
+          "color": "{color.text.primary}",
+          "borderRadius": "{radius.md}",
+          "padding": "{spacing.sm}"
+        },
+        "feedback.banner": {
+          "backgroundColor": "{color.bg.subtle}",
+          "color": "{color.text.primary}",
+          "borderRadius": "{radius.md}",
+          "padding": "{spacing.md}",
+          "states": {
+            "error": { "color": "{color.feedback.danger}" }
+          }
+        },
+        "content.list": {
+          "backgroundColor": "{color.bg.surface}",
+          "padding": "{spacing.md}",
+          "borderRadius": "{radius.md}"
+        },
+        "overlay.drawer": {
+          "backgroundColor": "{color.bg.surface}",
+          "padding": "{spacing.lg}",
+          "borderRadius": "{radius.lg}"
+        }
+      }
+    }
+  }
+}

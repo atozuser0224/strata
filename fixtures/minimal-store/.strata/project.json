@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "2.1.0",
+  "projectId": "proj_minimal_store",
+  "name": "Minimal Storefront",
+  "activeScreenId": "screen_home",
+  "activeVariantId": "default",
+  "variantIds": ["default", "editorial"],
+  "createdAt": "2026-12-06T00:00:00.000Z",
+  "updatedAt": "2026-12-06T00:00:00.000Z"
+}

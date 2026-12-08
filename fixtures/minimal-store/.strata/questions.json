@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "2.1.0",
+  "questions": [
+    {
+      "id": "q_checkout_density",
+      "title": "체크아웃 흐름 밀도를 선택하세요",
+      "description": "장바구니에서 결제로 넘어가는 화면 구성을 결정합니다.",
+      "selectedOptionId": "opt_single_page",
+      "skipped": false,
+      "options": [
+        {
+          "id": "opt_single_page",
+          "label": "단일 페이지 체크아웃",
+          "summary": "배송지 입력과 결제를 한 화면에서 처리합니다.",
+          "previewPatches": []
+        },
+        {
+          "id": "opt_two_step",
+          "label": "2단계 체크아웃",
+          "summary": "배송지 확인 후 결제 화면으로 이동합니다.",
+          "previewPatches": []
+        }
+      ]
+    },
+    {
+      "id": "q_grid_columns",
+      "title": "상품 목록 그리드 열 수",
+      "description": "홈 화면 상품 카드의 기본 열 수를 선택합니다.",
+      "selectedOptionId": "opt_3col",
+      "skipped": false,
+      "options": [
+        {
+          "id": "opt_3col",
+          "label": "3열 그리드",
+          "summary": "데스크톱 기준 3열로 상품을 배치합니다.",
+          "previewPatches": [
+            {
+              "layer": "structure",
+              "patch": {
+                "op": "replace",
+                "path": "/nodes/node_product_grid/layout/columns",
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "opt_2col",
+          "label": "2열 그리드",
+          "summary": "여백을 강조한 2열 레이아웃입니다.",
+          "previewPatches": [
+            {
+              "layer": "structure",
+              "patch": {
+                "op": "replace",
+                "path": "/nodes/node_product_grid/layout/columns",
+                "value": 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "@strata-ui/mcp-server",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server exposing Strata design contracts, anti-feature-drop diagnostics, and live Studio control.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atozuser0224/strata.git",
+    "directory": "packages/mcp-server"
+  },
+  "homepage": "https://github.com/atozuser0224/strata#readme",
+  "bugs": "https://github.com/atozuser0224/strata/issues",
+  "keywords": ["mcp", "model-context-protocol", "ai-agents", "design-contract"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["dist"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run test/integration.test.ts",
+    "test:integration": "vitest run test/integration.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.8.0",
+    "@strata-ui/dtcg-compiler": "workspace:*",
+    "@strata-ui/ir-schema": "workspace:*",
+    "@strata-ui/patch-engine": "workspace:*",
+    "@strata-ui/sync-daemon": "workspace:*",
+    "zod": "^3.24.1"
+  }
+}

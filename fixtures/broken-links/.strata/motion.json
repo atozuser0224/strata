@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "2.1.0",
+  "interactions": [
+    {
+      "id": "motion_dangling_target",
+      "name": "Dangling Drawer Transition",
+      "trigger": {
+        "sourceUid": "node_go_dead_end_btn",
+        "event": "onClick"
+      },
+      "effects": [
+        {
+          "targetUid": "node_deleted_drawer",
+          "type": "stateTransition",
+          "toState": "open",
+          "animation": {
+            "preset": "drawerSlide",
+            "physics": "spring",
+            "springPresetRef": "snappy"
+          }
+        }
+      ]
+    }
+  ]
+}

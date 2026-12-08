@@ -1,0 +1,25 @@
+{
+  "color": {
+    "bg": {
+      "canvas": { "$type": "color", "$value": "#ffffff" }
+    }
+  },
+  "spacing": {
+    "xs": { "$type": "dimension", "$value": "4px" },
+    "md": { "$type": "dimension", "$value": "16px" }
+  },
+  "$extensions": {
+    "dev.strata": {
+      "variantId": "default",
+      "variantName": "Default",
+      "springPresets": {
+        "snappy": { "stiffness": 400, "damping": 30, "mass": 1 }
+      },
+      "roleRecipes": {
+        "layout.page": { "backgroundColor": "{color.bg.canvas}", "padding": "{spacing.md}" },
+        "action.primary": { "padding": "{spacing.xs}" },
+        "action.secondary": { "padding": "{spacing.xs}" }
+      }
+    }
+  }
+}

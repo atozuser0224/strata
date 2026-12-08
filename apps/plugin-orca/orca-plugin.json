@@ -1,0 +1,19 @@
+{
+  "id": "dev.strata.orca-bridge",
+  "name": "Strata Design Contract Studio",
+  "version": "0.1.0",
+  "activationEvents": ["onCustomEditor:strata.project", "workspaceContains:.strata/project.json"],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "strata.project",
+        "displayName": "Strata Studio",
+        "selector": [{ "filenamePattern": "**/.strata/project.json" }]
+      }
+    ],
+    "commands": [
+      { "command": "strata.openStudio", "title": "Strata: Open Studio" },
+      { "command": "strata.registerMcp", "title": "Strata: Register MCP Server" }
+    ]
+  }
+}

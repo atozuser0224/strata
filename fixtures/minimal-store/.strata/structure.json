@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "2.1.0",
+  "screens": {
+    "screen_home": {
+      "screenId": "screen_home",
+      "name": "HomeScreen",
+      "route": "/",
+      "rootNodeUid": "node_home_page"
+    },
+    "screen_cart": {
+      "screenId": "screen_cart",
+      "name": "CartScreen",
+      "route": "/cart",
+      "rootNodeUid": "node_cart_page"
+    },
+    "screen_checkout": {
+      "screenId": "screen_checkout",
+      "name": "CheckoutScreen",
+      "route": "/checkout",
+      "rootNodeUid": "node_checkout_page"
+    }
+  },
+  "nodes": {
+    "node_home_page": {
+      "uid": "node_home_page",
+      "semanticName": "HomePageRoot",
+      "role": "layout.page",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.lg" },
+      "children": ["node_header", "node_hero", "node_product_grid", "node_cart_drawer"],
+      "supportedStates": ["default"]
+    },
+    "node_header": {
+      "uid": "node_header",
+      "semanticName": "TopNavHeader",
+      "role": "navigation.top",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.md", "justify": "between", "align": "center" },
+      "children": ["node_order_btn"],
+      "supportedStates": ["default"],
+      "props": { "title": "Minimal Store" }
+    },
+    "node_hero": {
+      "uid": "node_hero",
+      "semanticName": "HomeHeroSection",
+      "role": "content.hero",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.sm" },
+      "children": [],
+      "supportedStates": ["default", "loading"],
+      "props": { "headline": "Curated Everyday Objects", "subheadline": "Crafted for calm spaces" }
+    },
+    "node_product_grid": {
+      "uid": "node_product_grid",
+      "semanticName": "ProductCatalogGrid",
+      "role": "layout.grid",
+      "layout": { "type": "grid", "columns": 3, "gapToken": "spacing.md" },
+      "children": ["node_product_card"],
+      "supportedStates": ["default", "loading", "empty", "error"],
+      "stateCopy": {
+        "loading": "상품 목록을 불러오는 중입니다...",
+        "empty": "등록된 상품이 없습니다.",
+        "error": "상품을 불러오지 못했습니다."
+      }
+    },
+    "node_product_card": {
+      "uid": "node_product_card",
+      "semanticName": "FeaturedProductCard",
+      "role": "content.card",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.sm" },
+      "children": ["node_open_drawer_btn"],
+      "supportedStates": ["default", "hover"],
+      "props": { "title": "Ceramic Pour-Over", "price": "48,000원" }
+    },
+    "node_open_drawer_btn": {
+      "uid": "node_open_drawer_btn",
+      "semanticName": "QuickAddButton",
+      "role": "action.secondary",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default", "hover", "disabled"],
+      "props": { "label": "장바구니 담기" },
+      "actionBinding": {
+        "type": "ui_state",
+        "interactionId": "motion_open_cart_drawer",
+        "targetUid": "node_cart_drawer",
+        "toState": "open"
+      }
+    },
+    "node_order_btn": {
+      "uid": "node_order_btn",
+      "semanticName": "OrderPrimaryButton",
+      "role": "action.primary",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default", "hover", "loading", "disabled"],
+      "props": { "label": "주문하기" },
+      "actionBinding": {
+        "type": "navigate",
+        "edgeId": "edge_home_to_cart"
+      }
+    },
+    "node_cart_drawer": {
+      "uid": "node_cart_drawer",
+      "semanticName": "CartSlideDrawer",
+      "role": "overlay.drawer",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.md" },
+      "children": ["node_close_drawer_btn"],
+      "supportedStates": ["closed", "open"],
+      "props": { "title": "장바구니 미리보기" }
+    },
+    "node_close_drawer_btn": {
+      "uid": "node_close_drawer_btn",
+      "semanticName": "CloseDrawerButton",
+      "role": "action.ghost",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default", "hover"],
+      "props": { "label": "닫기" },
+      "actionBinding": {
+        "type": "system_utility",
+        "utility": "dismiss_overlay",
+        "targetUid": "node_cart_drawer"
+      }
+    },
+    "node_cart_page": {
+      "uid": "node_cart_page",
+      "semanticName": "CartPageRoot",
+      "role": "layout.page",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.lg" },
+      "children": ["node_cart_empty_banner", "node_cart_list", "node_cart_pay_btn"],
+      "supportedStates": ["default"]
+    },
+    "node_cart_empty_banner": {
+      "uid": "node_cart_empty_banner",
+      "semanticName": "CartEmptyBanner",
+      "role": "feedback.banner",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.sm" },
+      "children": [],
+      "supportedStates": ["default", "error"],
+      "stateCopy": {
+        "error": "장바구니가 비어 있습니다."
+      }
+    },
+    "node_cart_list": {
+      "uid": "node_cart_list",
+      "semanticName": "CartItemsList",
+      "role": "content.list",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.sm" },
+      "children": [],
+      "supportedStates": ["default", "loading", "empty", "error"],
+      "stateCopy": {
+        "loading": "장바구니를 계산 중입니다...",
+        "empty": "담긴 상품이 없습니다.",
+        "error": "장바구니 정보를 불러오지 못했습니다."
+      }
+    },
+    "node_cart_pay_btn": {
+      "uid": "node_cart_pay_btn",
+      "semanticName": "CartCheckoutButton",
+      "role": "action.primary",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default", "hover", "disabled"],
+      "props": { "label": "결제 진행" },
+      "actionBinding": {
+        "type": "navigate",
+        "edgeId": "edge_cart_to_checkout"
+      }
+    },
+    "node_checkout_page": {
+      "uid": "node_checkout_page",
+      "semanticName": "CheckoutPageRoot",
+      "role": "layout.page",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.lg" },
+      "children": ["node_error_banner", "node_address_input", "node_pay_btn", "node_back_btn"],
+      "supportedStates": ["default"]
+    },
+    "node_error_banner": {
+      "uid": "node_error_banner",
+      "semanticName": "CheckoutErrorBanner",
+      "role": "feedback.banner",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.sm" },
+      "children": [],
+      "supportedStates": ["default", "error"],
+      "stateCopy": {
+        "error": "결제 처리에 실패했습니다."
+      }
+    },
+    "node_address_input": {
+      "uid": "node_address_input",
+      "semanticName": "ShippingAddressInput",
+      "role": "input.text",
+      "layout": { "type": "flex", "direction": "column", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default", "error", "disabled"],
+      "props": { "label": "배송지 주소", "placeholder": "서울시 강남구..." }
+    },
+    "node_pay_btn": {
+      "uid": "node_pay_btn",
+      "semanticName": "SubmitOrderButton",
+      "role": "input.submit",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default", "loading", "disabled"],
+      "props": { "label": "결제 완료" },
+      "actionBinding": {
+        "type": "domain_command",
+        "commandName": "submitOrder",
+        "inputUids": ["node_address_input"],
+        "loadingTargetUid": "node_pay_btn",
+        "onSuccess": {
+          "kind": "show_state",
+          "targetUid": "node_error_banner",
+          "toState": "default",
+          "message": "주문이 완료되었습니다."
+        },
+        "onError": {
+          "kind": "show_state",
+          "targetUid": "node_error_banner",
+          "toState": "error",
+          "message": "결제 처리에 실패했습니다."
+        }
+      }
+    },
+    "node_back_btn": {
+      "uid": "node_back_btn",
+      "semanticName": "CheckoutBackButton",
+      "role": "action.ghost",
+      "layout": { "type": "flex", "direction": "row", "gapToken": "spacing.xs" },
+      "children": [],
+      "supportedStates": ["default", "hover"],
+      "props": { "label": "이전으로" },
+      "actionBinding": {
+        "type": "system_utility",
+        "utility": "history_back"
+      }
+    }
+  }
+}
